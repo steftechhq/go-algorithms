@@ -41,6 +41,26 @@ func (dll *DoublyLinkedList) DisplayReverse() {
 	fmt.Println("nil")
 }
 
+func (dll *DoublyLinkedList) Prepend(data int) {
+	newNode := &Node{data: data, next: dll.head}
+	if dll.head != nil {
+		dll.head.prev = newNode
+	} else {
+		dll.tail = newNode
+	}
+	dll.head = newNode
+}
+
+func (dll *DoublyLinkedList) Append(data int) {
+	newNode := &Node{data: data, prev: dll.tail}
+	if dll.tail != nil {
+		dll.tail.next = newNode
+	} else {
+		dll.head = newNode
+	}
+	dll.tail = newNode
+}
+
 func main() {
 
 	dblList := DoublyLinkedList{}
