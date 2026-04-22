@@ -1,0 +1,60 @@
+package main
+
+import "fmt"
+
+type Node struct {
+	data int
+	prev *Node
+	next *Node
+}
+type DoublyLinkedList struct {
+	head *Node
+	tail *Node
+}
+
+func (dll *DoublyLinkedList) Insert(data int) {
+	newNode := &Node{data: data}
+	if dll.head == nil {
+		dll.head = newNode
+		dll.tail = newNode
+		return
+	}
+	newNode.prev = dll.tail
+	dll.tail.next = newNode
+	dll.tail = newNode
+}
+func (dll *DoublyLinkedList) Display() {
+	current := dll.head
+	for current != nil {
+		fmt.Printf("%d <-> ", current.data)
+		current = current.next
+	}
+	fmt.Println("nil")
+}
+
+func (dll *DoublyLinkedList) DisplayReverse() {
+	current := dll.tail
+	for current != nil {
+		fmt.Printf("%d <-> ", current.data)
+		current = current.prev
+	}
+	fmt.Println("nil")
+}
+
+func main() {
+
+	dblList := DoublyLinkedList{}
+	dblList.Insert(41)
+	dblList.Insert(1)
+
+	dblList.Insert(2)
+
+	dblList.Insert(3)
+
+	dblList.Insert(4)
+
+	dblList.Insert(5)
+
+	dblList.Display()
+	dblList.DisplayReverse()
+}
